@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hot Image Gallery</title>
+    <style>
+        body { background-color: #111; color: white; text-align: center; font-family: Arial; }
+        img { width: 90%; max-width: 500px; border-radius: 15px; margin-top: 20px; border: 3px solid #ff007f; }
+        button { background: #ff007f; color: white; padding: 15px 30px; font-size: 20px; border: none; border-radius: 10px; cursor: pointer; margin-top: 20px; }
+        button:active { background: #cc0066; }
+    </style>
+</head>
+<body>
+    <h1>🔥 Random Hot Gallery 🔥</h1>
+    <div id="image-container">
+        <img id="hot-img" src="https://via.placeholder.com/500" alt="Loading...">
+    </div>
+    <br>
+    <button onclick="changeImage()">Next Image ➔</button>
+
+    <script>
+        function changeImage() {
+            const imgElement = document.getElementById('hot-img');
+            // Using a random image service with a keyword for "hot/beautiful girls"
+            const randomId = Math.floor(Math.random() * 1000);
+            imgElement.src = `https://source.unsplash.com/featured/?hot,girl,beautiful&sig=${randomId}`;
+        }
+        // Load first image on start
+        window.onload = changeImage;
+    </script>
+</body>
+</html>
